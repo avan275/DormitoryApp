@@ -4,12 +4,11 @@
 Автор: Чернышов С.А.
 Дата: Декабрь 2026
 """
+
 import services
 
-fake_db = []
-
-
 def show_menu():
+    """Главное меню приложения"""
     while True:
         print("\n--- МЕНЮ УЧЁТА ЗАЯВОК ---")
         print("1. Показать все заявки")
@@ -21,10 +20,11 @@ def show_menu():
 
         if choice == "1":
             print("\n--- СПИСОК ЗАЯВОК ---")
-            if not fake_db:
+            apps = services.get_applications_list()
+            if not apps:
                 print("Заявок пока нет.")
-            for i, app in enumerate(fake_db, 1):
-                print(f"{i}. {app}")
+            for app in apps:
+                print(f"ID: {app['id']} | Студент: {app['student_name']} | Комната: {app['room_type']} | Статус: {app['status']} | Дата: {app['app_date']}")
 
         elif choice == "2":
             print("\n--- НОВАЯ ЗАЯВКА ---")
@@ -38,21 +38,22 @@ def show_menu():
                 for err in result:
                     print(f"- {err}")
             else:
-                fake_db.append(result)
-                print(f"\nУспех! Заявка от {name} добавлена.")
+                print(f"\nУспех! Заявка добавлена в базу данных. Присвоен ID: {result}")
 
         elif choice == "3":
             print("\n--- УДАЛЕНИЕ ---")
-            idx = input("Введите номер заявки для удаления: ")
-            if idx.isdigit() and 0 < int(idx) <= len(fake_db):
+            idx = input("Введите ID заявки для удаления: ")
+            if idx.isdigit():
                 confirm = input("Вы уверены? (да/нет): ")
                 if confirm.lower() == "да":
-                    del fake_db[int(idx) - 1]
-                    print("Заявка удалена.")
+                    if services.remove_application(int(idx)):
+                        print("Заявка удалена из базы данных.")
+                    else:
+                        print("Заявка с таким ID не найдена.")
                 else:
                     print("Удаление отменено.")
             else:
-                print("Заявка с таким номером не найдена.")
+                print("Ошибка ввода: ID должен быть числом.")
 
         elif choice == "4":
             print("Выход из программы...")
