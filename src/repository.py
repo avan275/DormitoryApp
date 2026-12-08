@@ -17,7 +17,6 @@ def get_all_applications():
     return rows
 
 def add_application(student_name, room_type):
-    """Добавляет новую заявку в БД и возвращает её ID"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
@@ -30,7 +29,6 @@ def add_application(student_name, room_type):
     return new_id
 
 def delete_application(app_id):
-    """Удаляет заявку по ID. Возвращает True, если удалено."""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM applications WHERE id = ?", (app_id,))

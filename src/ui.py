@@ -8,7 +8,6 @@
 import services
 
 def show_menu():
-    """Главное меню приложения"""
     while True:
         print("\n--- МЕНЮ УЧЁТА ЗАЯВОК ---")
         print("1. Показать все заявки")

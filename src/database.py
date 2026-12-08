@@ -11,14 +11,12 @@ DB_NAME = "dormitory.db"
 
 
 def get_connection():
-    """Функция подключения к БД SQLite"""
     conn = sqlite3.connect(DB_NAME)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db():
-    """Функция создания таблицы сущности (SQL-скрипт)"""
     conn = get_connection()
     cursor = conn.cursor()
 
